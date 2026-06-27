@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Castle Fish Bar — Fish &amp; Chips, Walmer | Order &amp; Collect 01304 360695</title>
+<meta name="description" content="Castle Fish Bar — traditional fish &amp; chips on Dover Road, Walmer. Huge thick cod &amp; haddock in fresh, crispy, non-greasy batter, big portions and great value. Order direct &amp; collect: 01304 360695." />
+<meta name="theme-color" content="#163a5e" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --navy:#163a5e;
+    --navy-deep:#0e2840;
+    --navy-2:#1f4f7d;
+    --red:#d8232a;
+    --red-deep:#b51d23;
+    --gold:#e9b949;
+    --ink:#23303c;
+    --grey:#5c6772;
+    --line:#dde4ea;
+    --paper:#ffffff;
+    --paper-2:#f2f6fa;
+    --paper-3:#e8eff5;
+    --shadow:0 24px 54px -28px rgba(22,58,94,.5);
+    --shadow-sm:0 14px 32px -20px rgba(22,58,94,.42);
+    --head:'Oswald',system-ui,sans-serif;
+    --body:'Inter',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.64;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3,h4{font-family:var(--head);line-height:1.06;color:var(--navy);font-weight:700;letter-spacing:.005em;text-transform:uppercase}
+  p{color:var(--grey)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{width:min(1160px,92vw);margin:0 auto}
+  .eyebrow{font-family:var(--head);font-weight:600;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
+
+  .btn{display:inline-flex;align-items:center;gap:.6em;justify-content:center;font-family:var(--head);font-weight:600;font-size:1rem;letter-spacing:.05em;
+    text-transform:uppercase;padding:.95em 1.9em;border-radius:6px;cursor:pointer;border:2px solid transparent;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s,box-shadow .3s,color .3s}
+  .btn svg{width:19px;height:19px}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 14px 30px -14px rgba(216,35,42,.82)}
+  .btn-red:hover{background:var(--red-deep);transform:translateY(-3px)}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-deep);transform:translateY(-3px)}
+  .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);border-color:#fff;transform:translateY(-3px)}
+
+  .brand{display:flex;align-items:center;gap:11px}
+  .brand .mk{width:48px;height:48px;border-radius:10px;flex:0 0 auto;background:var(--navy);display:grid;place-items:center;color:var(--gold);border:2px solid var(--gold);transition:transform .4s}
+  .brand:hover .mk{transform:rotate(-6deg)}
+  .brand .mk svg{width:26px;height:26px}
+  .brand .txt{display:flex;flex-direction:column;line-height:1.02}
+  .brand .n{font-family:var(--head);font-weight:700;font-size:1.16rem;color:var(--navy)}
+  .brand small{font-family:var(--head);font-weight:500;font-size:.58rem;letter-spacing:.2em;color:var(--red);text-transform:uppercase;margin-top:2px}
+
+  header{position:fixed;top:0;left:0;right:0;z-index:70;padding:15px 0;transition:.35s}
+  header.solid{background:rgba(255,255,255,.97);backdrop-filter:blur(10px);box-shadow:0 2px 14px -6px rgba(22,58,94,.3);padding:9px 0}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:22px}
+  .nav-links{display:flex;gap:28px;align-items:center}
+  .nav-links a{font-family:var(--head);font-weight:500;font-size:.95rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink);position:relative;transition:.3s}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--red);transition:width .3s}
+  .nav-links a:not(.btn):hover::after{width:100%}
+  .nav-links .btn{padding:.6em 1.2em;font-size:.9rem}
+  .burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:6px}
+  .burger span{width:26px;height:2px;background:var(--navy);transition:.3s}
+
+  .hero{position:relative;min-height:94svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden;background:var(--navy-deep)}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(14,40,64,.95) 0%,rgba(14,40,64,.88) 44%,rgba(14,40,64,.55) 76%,rgba(14,40,64,.35) 100%)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-inner{max-width:700px}
+  .hero h1{color:#fff;font-size:clamp(2.6rem,6.4vw,4.9rem);font-weight:700;letter-spacing:.005em;margin:14px 0 0;text-transform:uppercase}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .sub{font-family:var(--head);font-weight:400;color:#cfe0ef;font-size:clamp(1.05rem,2vw,1.32rem);margin-top:18px;text-transform:none;letter-spacing:.01em}
+  .hero .sub b{font-weight:600;color:#fff}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+  .hero-trust{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin-top:34px}
+  .hero-trust .pill{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:500;font-size:.88rem;letter-spacing:.03em;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);padding:.45em 1em;border-radius:50px}
+  .hero-trust .star{color:var(--gold)}
+
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero-inner>*{opacity:0;animation:rise .85s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-inner>*:nth-child(1){animation-delay:.1s}.hero-inner>*:nth-child(2){animation-delay:.22s}
+  .hero-inner>*:nth-child(3){animation-delay:.34s}.hero-inner>*:nth-child(4){animation-delay:.46s}
+  .hero-inner>*:nth-child(5){animation-delay:.58s}
+  .fade{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1)}
+  .fade.in{opacity:1;transform:none}
+
+  .trustbar{background:var(--navy)}
+  .trustbar .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+  .trustbar .t{display:flex;align-items:center;gap:12px;padding:22px 18px;border-right:1px solid rgba(255,255,255,.14);color:#fff}
+  .trustbar .t:last-child{border-right:0}
+  .trustbar .t svg{flex:0 0 auto;width:26px;height:26px;color:var(--gold)}
+  .trustbar .t b{font-family:var(--head);font-weight:600;font-size:1rem;display:block;line-height:1.1}
+  .trustbar .t small{font-size:.78rem;opacity:.82}
+
+  .pad{padding:clamp(72px,9vw,122px) 0}
+  .shead{max-width:680px;margin-bottom:clamp(38px,5vw,60px)}
+  .shead.center{margin-inline:auto;text-align:center}
+  .shead h2{font-size:clamp(2.1rem,4.8vw,3.4rem)}
+  .shead h2 em{font-style:normal;color:var(--red)}
+  .shead p{margin-top:16px;font-size:1.08rem;max-width:60ch}
+  .shead.center p{margin-inline:auto}
+
+  .about{background:var(--paper)}
+  .about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,6vw,76px);align-items:center}
+  .about-photo{position:relative}
+  .about-photo .main{border-radius:14px;overflow:hidden;aspect-ratio:5/4;box-shadow:var(--shadow);border:1px solid var(--line)}
+  .about-photo .main img{width:100%;height:100%;object-fit:cover}
+  .about-photo .stat{position:absolute;left:-16px;bottom:-18px;background:var(--red);color:#fff;border-radius:12px;padding:16px 22px;box-shadow:var(--shadow-sm);text-align:center;border:3px solid #fff}
+  .about-photo .stat b{font-family:var(--head);font-weight:700;font-size:1.7rem;line-height:1;display:block}
+  .about-photo .stat small{font-family:var(--head);font-weight:500;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
+  .about-text h2{font-size:clamp(2.1rem,4.6vw,3.2rem);margin-bottom:8px}
+  .about-text h2 em{font-style:normal;color:var(--red)}
+  .about-text p+p{margin-top:14px}
+  .why{list-style:none;display:grid;gap:13px;margin-top:24px}
+  .why li{display:flex;gap:13px;align-items:flex-start}
+  .why li .tick{flex:0 0 auto;width:28px;height:28px;border-radius:7px;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-top:3px}
+  .why li b{font-family:var(--head);font-weight:600;color:var(--navy);letter-spacing:.02em}
+
+  /* MENU */
+  .menu{background:var(--paper-2)}
+  .menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,52px) clamp(34px,6vw,72px)}
+  .m-cat{break-inside:avoid;background:#fff;border:1px solid var(--line);border-radius:13px;padding:28px 28px;box-shadow:var(--shadow-sm)}
+  .m-cat.feat{border:2px solid var(--red)}
+  .m-cat h3{font-size:1.5rem;font-weight:700;color:var(--navy);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .m-cat.feat h3{color:var(--red)}
+  .m-cat h3 .fe{font-family:var(--body);font-weight:700;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:var(--red);padding:.4em .7em;border-radius:4px}
+  .m-cat .ci{font-size:.9rem;color:var(--grey);font-style:italic;margin-bottom:16px}
+  .m-item{display:flex;align-items:baseline;gap:.4rem;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .m-item:last-child{border-bottom:0}
+  .m-item .nm{font-weight:600;color:var(--ink);font-size:1.02rem;white-space:nowrap}
+  .m-item .ds{display:block;font-size:.86rem;color:var(--grey);font-style:italic;font-weight:400;margin-top:1px;white-space:normal}
+  .m-item .lead{flex:1 1 auto;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:18px}
+  .m-item .pr{font-family:var(--head);font-weight:700;color:var(--red);font-size:1.04rem;white-space:nowrap}
+  .m-item .l{flex:1 1 auto;min-width:0}
+  .menu-note{text-align:center;margin-top:34px;font-size:.9rem;color:var(--grey);font-style:italic}
+
+  /* ORDER & COLLECT CTA */
+  .order{background:var(--navy-deep);color:#fff;position:relative;overflow:hidden}
+  .order::before{content:"";position:absolute;right:-150px;top:-110px;width:460px;height:460px;border-radius:50%;border:42px solid rgba(233,185,73,.12)}
+  .order .wrap{position:relative;z-index:2}
+  .order .shead h2{color:#fff}.order .shead h2 em{color:var(--gold)}.order .shead p{color:rgba(255,255,255,.8)}
+  .order-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(30px,5vw,56px);align-items:start}
+  .steps{display:grid;gap:16px}
+  .step{display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px 20px}
+  .step .num{flex:0 0 auto;width:38px;height:38px;border-radius:50%;background:var(--gold);color:var(--navy-deep);display:grid;place-items:center;font-family:var(--head);font-weight:700;font-size:1.1rem}
+  .step b{font-family:var(--head);font-weight:600;letter-spacing:.02em;color:#fff;display:block;font-size:1.06rem}
+  .step span{font-size:.92rem;color:rgba(255,255,255,.74)}
+  .direct{margin-top:18px;display:flex;gap:12px;align-items:center;background:var(--red);border-radius:12px;padding:16px 20px}
+  .direct svg{flex:0 0 auto;width:30px;height:30px;color:#fff}
+  .direct b{font-family:var(--head);font-weight:600;color:#fff;font-size:1.05rem;display:block}
+  .direct span{font-size:.88rem;color:rgba(255,255,255,.88)}
+  .builder{background:#fff;border-radius:16px;padding:28px 26px;box-shadow:var(--shadow);color:var(--ink)}
+  .builder h3{color:var(--navy);font-size:1.5rem;margin-bottom:4px}
+  .builder .lead{font-size:.92rem;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+  .chip{font-family:var(--head);font-weight:500;font-size:.84rem;letter-spacing:.02em;color:var(--navy);background:var(--paper-2);border:1.5px solid var(--line);padding:.5em 1em;border-radius:50px;cursor:pointer;transition:.25s;user-select:none}
+  .chip:hover{border-color:var(--navy)}
+  .chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .note-box{background:var(--paper-2);border:1px dashed var(--navy-2);border-radius:10px;padding:14px 16px;min-height:64px;margin-bottom:16px;font-size:.92rem;color:var(--navy)}
+  .note-box .ph{color:var(--grey);font-style:italic}
+  .note-box ul{margin:6px 0 0;padding-left:18px}.note-box li{color:var(--ink);font-size:.92rem}
+  .builder .callrow{display:flex;flex-wrap:wrap;gap:10px}
+  .builder .callrow .btn{flex:1 1 auto}
+  .builder .tiny{font-size:.76rem;color:var(--grey);margin-top:12px;text-align:center}
+
+  .reviews{background:var(--paper)}
+  .rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .rev-card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:30px 28px;display:flex;flex-direction:column;gap:13px;transition:transform .4s,box-shadow .4s}
+  .rev-card:hover{transform:translateY(-5px);box-shadow:var(--shadow-sm)}
+  .rev-card .stars{color:var(--gold);letter-spacing:.1em}
+  .rev-card p{color:var(--ink);font-size:1.04rem;line-height:1.5}
+  .rev-card .who{font-family:var(--head);font-weight:600;font-size:.8rem;letter-spacing:.05em;text-transform:uppercase;color:var(--red);margin-top:auto}
+
+  .hours{background:var(--paper-2)}
+  .hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,56px);align-items:center}
+  .hours-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .hours-card .row{display:flex;justify-content:space-between;padding:15px 24px;border-bottom:1px solid var(--line);font-family:var(--head);font-weight:500;letter-spacing:.02em}
+  .hours-card .row:last-child{border-bottom:0}
+  .hours-card .row.today{background:var(--navy);color:#fff}
+  .hours-card .row .d{color:var(--navy)}.hours-card .row.today .d{color:#fff}
+  .hours-card .row .h{color:var(--grey);text-align:right}.hours-card .row.today .h{color:var(--gold)}
+  .hours-card .row.closed .h{color:var(--red)}
+  .hours-card .row.today.closed .h{color:var(--gold)}
+
+  .contact{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;left:-150px;bottom:-150px;width:440px;height:440px;border-radius:50%;border:42px solid rgba(233,185,73,.1)}
+  .contact .wrap{position:relative;z-index:2}
+  .contact .shead h2{color:#fff}.contact .shead h2 em{color:var(--gold)}.contact .shead p{color:rgba(255,255,255,.8)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,56px);align-items:start}
+  .call-hero{display:block;background:var(--red);border-radius:14px;padding:24px 28px;margin-bottom:16px;transition:.3s;box-shadow:0 16px 36px -16px rgba(216,35,42,.7)}
+  .call-hero:hover{background:var(--red-deep);transform:translateY(-3px)}
+  .call-hero small{font-family:var(--head);font-weight:600;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.86);display:flex;align-items:center;gap:8px}
+  .call-hero b{font-family:var(--head);font-weight:700;font-size:2.3rem;display:block;margin-top:6px;line-height:1}
+  .c-row{display:flex;gap:14px;align-items:center;padding:15px 0;border-bottom:1px solid rgba(255,255,255,.14)}
+  .c-row .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--gold)}
+  .c-row .lab{font-family:var(--head);font-weight:500;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:2px}
+  .c-row a,.c-row .v{color:#fff;font-size:1.02rem;font-weight:500}
+  .c-row a:hover{color:var(--gold)}
+  .c-extra{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+  .c-extra a{display:inline-flex;align-items:center;gap:9px;font-family:var(--head);font-weight:500;font-size:.88rem;border:1px solid rgba(255,255,255,.26);border-radius:50px;padding:.7em 1.2em;color:#fff;transition:.3s}
+  .c-extra a:hover{background:rgba(255,255,255,.1);border-color:#fff}
+  .map{border-radius:14px;overflow:hidden;border:3px solid rgba(255,255,255,.14);min-height:340px;height:100%;position:relative}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .callbar{position:fixed;left:0;right:0;bottom:0;z-index:80;display:none;background:var(--red);box-shadow:0 -6px 22px -8px rgba(0,0,0,.4)}
+  .callbar a{display:flex;align-items:center;justify-content:center;gap:10px;color:#fff;font-family:var(--head);font-weight:600;font-size:1.08rem;letter-spacing:.04em;text-transform:uppercase;padding:15px}
+  .callbar a svg{width:21px;height:21px}
+
+  footer{background:var(--navy-deep);color:rgba(255,255,255,.62);padding:54px 0 38px}
+  footer .ftop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:center;padding-bottom:28px;border-bottom:1px solid rgba(255,255,255,.12)}
+  footer .brand .n{color:#fff}
+  footer .fnav{display:flex;flex-wrap:wrap;gap:8px 22px}
+  footer .fnav a{font-family:var(--head);font-weight:500;font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:.3s}
+  footer .fnav a:hover{color:#fff}
+  footer .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:22px}
+  footer small{font-size:.8rem;color:rgba(255,255,255,.5)}
+  footer .by{color:var(--gold)}
+
+  @media(max-width:980px){
+    .menu-grid{grid-template-columns:1fr}
+    .order-grid,.about-grid,.hours-grid,.contact-grid{grid-template-columns:1fr;gap:46px}
+    .about-photo{max-width:480px}
+    .rev-grid{grid-template-columns:1fr}
+    .trustbar .wrap{grid-template-columns:1fr 1fr}
+    .trustbar .t:nth-child(2){border-right:0}.trustbar .t{border-bottom:1px solid rgba(255,255,255,.14)}
+  }
+  @media(max-width:720px){
+    .nav-links{display:none}
+    .nav-links.open{display:flex;position:absolute;top:100%;left:4vw;right:4vw;flex-direction:column;align-items:flex-start;gap:18px;background:#fff;border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+    .nav-links.open .btn{width:100%}
+    .burger{display:flex}
+    header.menu-open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+    header.menu-open .burger span:nth-child(2){opacity:0}
+    header.menu-open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+    .callbar{display:block}body{padding-bottom:58px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="Castle Fish Bar home">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12c3-5 9-6 13-6 3 0 5 2 5 6s-2 6-5 6c-4 0-10-1-13-6Z"/><path d="M21 6c-2 1-3 4-3 6s1 5 3 6M7 11h.01"/></svg></span>
+      <span class="txt"><span class="n">Castle Fish Bar</span><small>Walmer · Fish &amp; Chips</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#menu">Menu</a>
+      <a href="#order">Order &amp; Collect</a>
+      <a href="#hours">Hours</a>
+      <a href="#contact">Find Us</a>
+      <a href="tel:+441304360695" class="btn btn-red">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        Order now
+      </a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <!-- PHOTO TO SWAP: hero — big cod &amp; chips / the shopfront -->
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1580217593608-61931cefc821?w=1500&q=80&auto=format&fit=crop" alt="Fish and chips" onerror="this.style.display='none'" />
+  </div>
+  <div class="wrap">
+    <div class="hero-inner">
+      <span class="eyebrow" style="color:var(--gold)">Dover Road, Walmer · Traditional Fish &amp; Chips</span>
+      <h1>Huge, thick fish. <em>Proper chips.</em></h1>
+      <p class="sub">Big portions of cod &amp; haddock in fresh, crispy, non-greasy batter — cooked to order. <b>Order direct &amp; collect — skip the middleman.</b></p>
+      <div class="hero-cta">
+        <a href="tel:+441304360695" class="btn btn-red">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+          Order &amp; Collect · 01304 360695
+        </a>
+        <a href="#menu" class="btn btn-ghost">See the menu</a>
+      </div>
+      <div class="hero-trust">
+        <span class="pill"><span class="star">★</span> "The best chip shop ever"</span>
+        <span class="pill">Big portions</span>
+        <span class="pill">Great value</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<section class="trustbar">
+  <div class="wrap">
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12c3-5 9-6 13-6 3 0 5 2 5 6s-2 6-5 6c-4 0-10-1-13-6Z"/><path d="M7 11h.01"/></svg><div><b>Thick Cod &amp; Haddock</b><small>Fresh, never skimpy</small></div></div>
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11c0-4 3-7 7-7s7 3 7 7M5 11h14M7 11v8M12 11v8M17 11v8"/></svg><div><b>Crispy, Non-Greasy</b><small>Cooked to order</small></div></div>
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 3 6.5 7 .6-5.3 4.6L18.5 21 12 17.3 5.5 21l1.8-7.3L2 9.1l7-.6L12 2Z"/></svg><div><b>Great Value</b><small>Big portions, fair prices</small></div></div>
+    <div class="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><div><b>Order &amp; Collect</b><small>Ring ahead, skip the wait</small></div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photo fade">
+      <!-- PHOTO TO SWAP: the fryer / a fresh-cooked portion / the shop -->
+      <div class="main"><img src="https://images.unsplash.com/photo-1579208030886-b937da0925dc?w=900&q=80&auto=format&fit=crop" alt="Golden fish and chips" onerror="this.src='https://images.unsplash.com/photo-1544982503-9f984c14501a?w=900&q=80&auto=format&fit=crop'" /></div>
+      <div class="stat"><b>BIG</b><small>Portions</small></div>
+    </div>
+    <div class="about-text fade">
+      <span class="eyebrow">Your local chippy</span>
+      <h2>A proper <em>fish &amp; chip shop</em>.</h2>
+      <p>Castle Fish Bar on Dover Road is everything a chippy should be — huge thick fillets of cod and haddock in fresh, light, crispy batter that's never greasy, generous chips, and friendly family service across a spotless counter.</p>
+      <p>Big portions, great value, cooked to order. Phone ahead and your order's ready to collect when you arrive — order direct with us and skip the third-party app fees.</p>
+      <ul class="why">
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><div><b>Huge, thick, fresh fish</b></div></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><div><b>Cooked to order, never greasy</b></div></li>
+        <li><span class="tick"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 13 4 4L19 7"/></svg></span><div><b>Friendly family service, spotless shop</b></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<!-- PRICES TO CONFIRM: sample UK 2025 chippy prices — swap real numbers before launch -->
+<section class="menu pad" id="menu">
+  <div class="wrap">
+    <div class="shead center fade">
+      <span class="eyebrow">The menu</span>
+      <h2>Straight from the <em>fryer</em>.</h2>
+      <p>A taste of what's on. Everything cooked fresh to order — ring ahead and we'll have it ready.</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="m-cat feat fade">
+        <h3>From the Fryer <span class="fe">The main event</span></h3>
+        <p class="ci">Huge thick fish in our fresh, crispy batter.</p>
+        <div class="m-item"><span class="l"><span class="nm">Cod &amp; Chips</span><span class="ds">"thick and succulent" — the one we're known for</span></span><span class="lead"></span><span class="pr">£10.50</span></div>
+        <div class="m-item"><span class="l"><span class="nm">Haddock &amp; Chips</span><span class="ds">big fillet, light crispy batter</span></span><span class="lead"></span><span class="pr">£10.50</span></div>
+        <div class="m-item"><span class="nm">Plaice &amp; Chips</span><span class="lead"></span><span class="pr">£10.00</span></div>
+        <div class="m-item"><span class="nm">Scampi &amp; Chips</span><span class="lead"></span><span class="pr">£9.50</span></div>
+        <div class="m-item"><span class="nm">Sausage &amp; Chips</span><span class="lead"></span><span class="pr">£7.00</span></div>
+        <div class="m-item"><span class="nm">Homemade Fish Cake / Pie</span><span class="lead"></span><span class="pr">£7.50</span></div>
+      </div>
+
+      <div class="m-cat fade">
+        <h3>Chips &amp; Sides</h3>
+        <p class="ci">All the proper extras.</p>
+        <div class="m-item"><span class="nm">Chips</span><span class="lead"></span><span class="pr">£3.20</span></div>
+        <div class="m-item"><span class="nm">Large Chips</span><span class="lead"></span><span class="pr">£4.00</span></div>
+        <div class="m-item"><span class="nm">Curry Sauce / Gravy</span><span class="lead"></span><span class="pr">£1.80</span></div>
+        <div class="m-item"><span class="nm">Mushy Peas</span><span class="lead"></span><span class="pr">£1.80</span></div>
+        <div class="m-item"><span class="nm">Pickled Egg / Onion</span><span class="lead"></span><span class="pr">£1.50</span></div>
+        <div class="m-item"><span class="nm">Battered Sausage</span><span class="lead"></span><span class="pr">£3.00</span></div>
+      </div>
+
+      <div class="m-cat fade">
+        <h3>Meal Deals</h3>
+        <p class="ci">Sorted in one go — great value.</p>
+        <div class="m-item"><span class="l"><span class="nm">Fish, Chips &amp; a Drink</span><span class="ds">cod or haddock + chips + canned drink</span></span><span class="lead"></span><span class="pr">£12.50</span></div>
+        <div class="m-item"><span class="l"><span class="nm">Fish, Chips &amp; Peas</span><span class="ds">with mushy or garden peas</span></span><span class="lead"></span><span class="pr">£12.00</span></div>
+        <div class="m-item"><span class="l"><span class="nm">Two Fish &amp; Two Chips</span><span class="ds">made for sharing</span></span><span class="lead"></span><span class="pr">£19.50</span></div>
+      </div>
+
+      <div class="m-cat fade">
+        <h3>Kids &amp; Smaller Appetites</h3>
+        <p class="ci">Just-right portions.</p>
+        <div class="m-item"><span class="nm">Small Fish &amp; Chips</span><span class="lead"></span><span class="pr">£7.00</span></div>
+        <div class="m-item"><span class="nm">Kids' Sausage &amp; Chips</span><span class="lead"></span><span class="pr">£5.00</span></div>
+        <div class="m-item"><span class="nm">Kids' Fish Cake &amp; Chips</span><span class="lead"></span><span class="pr">£5.50</span></div>
+        <div class="m-item"><span class="nm">Chips &amp; Curry Sauce</span><span class="lead"></span><span class="pr">£4.50</span></div>
+      </div>
+
+    </div>
+    <p class="menu-note">Sample menu — final items &amp; prices set with you. Gluten-free &amp; daily specials, just ask.</p>
+  </div>
+</section>
+
+<!-- ============ ORDER &amp; COLLECT (KEY CTA) ============ -->
+<section class="order pad" id="order">
+  <div class="wrap">
+    <div class="shead center fade">
+      <span class="eyebrow" style="color:var(--gold)">Order direct</span>
+      <h2>Order &amp; <em>Collect</em> — skip the middleman.</h2>
+      <p>No app fees, no mark-ups. Ring your order through, we cook it fresh, and it's ready when you arrive.</p>
+    </div>
+    <div class="order-grid">
+      <div class="fade">
+        <div class="steps">
+          <div class="step"><span class="num">1</span><div><b>Build your order</b><span>Tap what you fancy below — or just tell us when you ring.</span></div></div>
+          <div class="step"><span class="num">2</span><div><b>Call it through</b><span>Tap to call, read out your order and a collection time.</span></div></div>
+          <div class="step"><span class="num">3</span><div><b>Collect fresh</b><span>Cooked to order and bagged up, ready when you walk in.</span></div></div>
+        </div>
+        <div class="direct">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2 4 5v6c0 5 3.5 8 8 10 4.5-2 8-5 8-10V5l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <div><b>Order direct, save money</b><span>No third-party delivery-app fees when you order with us.</span></div>
+        </div>
+      </div>
+      <div class="builder fade">
+        <h3>Your order note</h3>
+        <p class="lead">Tap your items, then call to place it. We'll confirm the total on the phone.</p>
+        <div class="chips" id="chips">
+          <span class="chip">Cod &amp; chips</span><span class="chip">Haddock &amp; chips</span><span class="chip">Plaice &amp; chips</span>
+          <span class="chip">Scampi &amp; chips</span><span class="chip">Sausage &amp; chips</span><span class="chip">Fish cake</span>
+          <span class="chip">Chips</span><span class="chip">Large chips</span><span class="chip">Curry sauce</span>
+          <span class="chip">Mushy peas</span><span class="chip">Meal deal</span><span class="chip">Kids' box</span>
+        </div>
+        <div class="note-box" id="noteBox"><span class="ph">Your selected items will appear here…</span></div>
+        <div class="callrow">
+          <a href="tel:+441304360695" class="btn btn-red">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+            Call to place order
+          </a>
+          <button class="btn btn-navy" id="clearBtn" type="button">Clear</button>
+        </div>
+        <p class="tiny">Opens the dialler with your list to hand · 01304 360695</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews pad">
+  <div class="wrap">
+    <div class="shead center fade">
+      <span class="eyebrow">What people say</span>
+      <h2>A Walmer <em>favourite</em>.</h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card fade"><span class="stars">★★★★★</span><p>"Big portions, great value, fresh lovely fish. A must visit."</p><span class="who">— Google review</span></div>
+      <div class="rev-card fade"><span class="stars">★★★★★</span><p>"The best chip shop ever! The cod was thick and succulent."</p><span class="who">— Google review</span></div>
+      <div class="rev-card fade"><span class="stars">★★★★★</span><p>"Delicious, cooked to order and very generous."</p><span class="who">— Google review</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOURS ============ -->
+<section class="hours pad" id="hours">
+  <div class="wrap hours-grid">
+    <div class="fade">
+      <span class="eyebrow">Opening hours</span>
+      <h2>When we're <em>frying</em>.</h2>
+      <p>Find us on Dover Road in Walmer. Lunchtimes and evenings Tuesday to Saturday, evenings only on Mondays, closed Sundays. Ring ahead to order &amp; collect.</p>
+      <a href="tel:+441304360695" class="btn btn-red" style="margin-top:8px">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>
+        Call 01304 360695
+      </a>
+    </div>
+    <!-- HOURS TO CONFIRM -->
+    <div class="hours-card fade" id="hoursCard">
+      <div class="row" data-day="1"><span class="d">Monday</span><span class="h">4:00 – 9:00pm</span></div>
+      <div class="row" data-day="2"><span class="d">Tuesday</span><span class="h">11:30 – 2:00 · 4:00 – 9:00pm</span></div>
+      <div class="row" data-day="3"><span class="d">Wednesday</span><span class="h">11:30 – 2:00 · 4:00 – 9:00pm</span></div>
+      <div class="row" data-day="4"><span class="d">Thursday</span><span class="h">11:30 – 2:00 · 4:00 – 9:00pm</span></div>
+      <div class="row" data-day="5"><span class="d">Friday</span><span class="h">11:30 – 2:00 · 4:00 – 9:00pm</span></div>
+      <div class="row" data-day="6"><span class="d">Saturday</span><span class="h">11:30 – 2:00 · 4:00 – 9:00pm</span></div>
+      <div class="row closed" data-day="0"><span class="d">Sunday</span><span class="h">Closed</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact pad" id="contact">
+  <div class="wrap">
+    <div class="shead center fade">
+      <span class="eyebrow" style="color:var(--gold)">Find us</span>
+      <h2>Pop down to <em>Dover Road</em>.</h2>
+      <p>On Dover Road in Walmer — ring ahead and collect, or come on in.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="fade">
+        <a href="tel:+441304360695" class="call-hero">
+          <small><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg> Tap to order &amp; collect</small>
+          <b>01304 360695</b>
+        </a>
+        <div class="c-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.7 7-11a7 7 0 0 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><div class="lab">Find us</div><span class="v">333 Dover Road, Walmer, Deal, CT14 7NX</span></div></div>
+        <div class="c-row"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="lab">Hours</div><span class="v">Tue–Sat 11:30–2 &amp; 4–9 · Mon 4–9 · Sun closed</span></div></div>
+        <div class="c-extra">
+          <a href="https://www.facebook.com/search/top?q=Castle%20Fish%20Bar%20Walmer" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg> Facebook</a>
+        </div>
+      </div>
+      <div class="map fade">
+        <iframe title="Castle Fish Bar location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=333+Dover+Road,+Walmer,+Deal+CT14+7NX,+UK&output=embed"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="ftop">
+      <a href="#top" class="brand" aria-label="Castle Fish Bar">
+        <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12c3-5 9-6 13-6 3 0 5 2 5 6s-2 6-5 6c-4 0-10-1-13-6Z"/><path d="M21 6c-2 1-3 4-3 6s1 5 3 6M7 11h.01"/></svg></span>
+        <span class="txt"><span class="n">Castle Fish Bar</span><small style="color:rgba(255,255,255,.55)">Walmer · Fish &amp; Chips</small></span>
+      </a>
+      <nav class="fnav"><a href="#about">About</a><a href="#menu">Menu</a><a href="#order">Order</a><a href="#hours">Hours</a><a href="#contact">Find Us</a></nav>
+    </div>
+    <div class="fbot">
+      <small>333 Dover Road, Walmer, Deal, CT14 7NX · Order &amp; collect 01304 360695</small>
+      <small>© <span id="yr"></span> Castle Fish Bar</small>
+      <small class="by">Website by Websites By Will</small>
+    </div>
+  </div>
+</footer>
+
+<div class="callbar"><a href="tel:+441304360695"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg><span>Order &amp; Collect · 01304 360695</span></a></div>
+
+<script>
+(function(){
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('solid', window.scrollY > 30); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+  var burger = document.getElementById('burger'), nav = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){ var o = nav.classList.toggle('open'); header.classList.toggle('menu-open', o); burger.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); header.classList.remove('menu-open'); }); });
+  var today = new Date().getDay();
+  var row = document.querySelector('#hoursCard .row[data-day="'+today+'"]'); if(row) row.classList.add('today');
+  // order-note builder
+  var chips = document.getElementById('chips'), noteBox = document.getElementById('noteBox'), clearBtn = document.getElementById('clearBtn');
+  function render(){
+    var picked = [].slice.call(chips.querySelectorAll('.chip.on')).map(function(c){ return c.textContent; });
+    if(!picked.length){ noteBox.innerHTML = '<span class="ph">Your selected items will appear here…</span>'; return; }
+    noteBox.innerHTML = '<b>To order:</b><ul>' + picked.map(function(p){ return '<li>'+p+'</li>'; }).join('') + '</ul>';
+  }
+  chips.addEventListener('click', function(e){ var c = e.target.closest('.chip'); if(!c) return; c.classList.toggle('on'); render(); });
+  clearBtn.addEventListener('click', function(){ chips.querySelectorAll('.chip.on').forEach(function(c){ c.classList.remove('on'); }); render(); });
+  var io = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:0.12, rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.fade').forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
